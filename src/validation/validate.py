@@ -2,6 +2,7 @@
 
 import json
 import math
+from datetime import datetime
 from decimal import Decimal, InvalidOperation
 
 
@@ -62,5 +63,19 @@ def check_row(row, seen_ids, rules):
                 number = _finite_decimal(value)
                 if number is not None and number <= Decimal(str(rule["value"])):
                     errors.append(rule["error_message"])
+        elif rule_type == "date_format":
+            value = row.get(rule["field"])
+            if not _is_missing(value):
+                date_text = str(value).strip()
+                try:
+                    parsed_date = datetime.strptime(date_text, rule["format"])
+                    if parsed_date.strftime(rule["format"]) != date_text:
+                        raise ValueError("Date does not match the configured format")
+                except ValueError:
+                    errors.append(rule["error_message"])
+        elif rule_type == "allowed_values":
+            value = row.get(rule["field"])
+            if not _is_missing(value) and str(value).strip() not in rule["allowed_values"]:
+                errors.append(rule["error_message"])
 
     return errors
