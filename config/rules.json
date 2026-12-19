@@ -1,0 +1,57 @@
+{
+  "rules": [
+    {
+      "id": 1,
+      "name": "policy_id_required",
+      "type": "required",
+      "field": "policy_id",
+      "error_message": "Missing policy_id"
+    },
+    {
+      "id": 2,
+      "name": "other_mandatory_fields",
+      "type": "required_fields",
+      "fields": ["customer_name", "policy_type", "premium", "start_date"],
+      "error_message": "Missing required field: {field}"
+    },
+    {
+      "id": 3,
+      "name": "premium_numeric",
+      "type": "numeric",
+      "field": "premium",
+      "error_message": "Premium is not numeric"
+    },
+    {
+      "id": 4,
+      "name": "premium_greater_than_zero",
+      "type": "greater_than",
+      "field": "premium",
+      "value": 0,
+      "error_message": "Premium must be greater than 0"
+    },
+    {
+      "id": 5,
+      "name": "start_date_valid",
+      "type": "date_format",
+      "field": "start_date",
+      "format": "%Y-%m-%d",
+      "error_message": "Invalid start date"
+    },
+    {
+      "id": 6,
+      "name": "policy_type_allowed",
+      "type": "allowed_values",
+      "field": "policy_type",
+      "allowed_values": ["Property", "Motor", "Marine", "Liability", "Travel"],
+      "error_message": "Unknown policy type"
+    },
+    {
+      "id": 7,
+      "name": "policy_id_unique",
+      "type": "unique",
+      "field": "policy_id",
+      "scope": "file",
+      "error_message": "Duplicate policy_id"
+    }
+  ]
+}
