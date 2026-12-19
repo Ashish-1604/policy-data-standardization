@@ -1,6 +1,8 @@
 """Metadata-driven validation for standardized policy records."""
 
 import json
+import math
+from decimal import Decimal, InvalidOperation
 
 
 def load_rules(path="config/rules.json"):
@@ -24,6 +26,17 @@ def _is_missing(value):
     return str(value).strip() == ""
 
 
+def _finite_decimal(value):
+    """Convert a value to a finite Decimal, or return None when invalid."""
+    try:
+        number = Decimal(str(value).strip())
+        if not number.is_finite() or not math.isfinite(float(number)):
+            return None
+        return number
+    except (InvalidOperation, ValueError, TypeError, OverflowError):
+        return None
+
+
 def check_row(row, seen_ids, rules):
     """Return every configured validation error for one row."""
     errors = []
@@ -39,5 +52,15 @@ def check_row(row, seen_ids, rules):
             for field in rule["fields"]:
                 if _is_missing(row.get(field)):
                     errors.append(rule["error_message"].format(field=field))
+        elif rule_type == "numeric":
+            value = row.get(rule["field"])
+            if not _is_missing(value) and _finite_decimal(value) is None:
+                errors.append(rule["error_message"])
+        elif rule_type == "greater_than":
+            value = row.get(rule["field"])
+            if not _is_missing(value):
+                number = _finite_decimal(value)
+                if number is not None and number <= Decimal(str(rule["value"])):
+                    errors.append(rule["error_message"])
 
     return errors
