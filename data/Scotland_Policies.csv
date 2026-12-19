@@ -1,0 +1,31 @@
+Customer_Name,Policy_Number,Premium_Amount,Insurance_Type,Effective_Date,City,Postcode,Expiry_Date,Agent_Code,Payment_Frequency,Risk_Score,Sales_Channel
+James Wilson,P2001,1800,Property,15/01/2026,Edinburgh,EH1 1AA,14/01/2027,AG01,Annual,3,Broker
+Sarah Taylor,P2002,ABC,Motor,10/02/2026,Glasgow,G1 2BB,09/02/2027,AG02,Monthly,5,Online
+Ava Thomas,P2003,"4,000",Travel,22/03/2026,Dundee,DD1 7XY,21/03/2027,AG04,Quarterly,2,Branch
+Oscar Hall,P2004,"3,300",property,13/05/2026,Aberdeen,AB10 4XY,12/05/2027,AG04,Annual,3,Broker
+Mia Smith,P2005,"4,200",Property,18/10/2026,Glasgow,G1 1XY,17/10/2027,AG04,Annual,1,Online
+Ella Davies,P2006,"2,200",Travel,17/02/2026,Glasgow,G1 3XY,16/02/2027,AG08,Annual,4,Online
+Lily Wright,P2007,"4,700",Liability,04/04/2026,Edinburgh,EH1 7XY,03/04/2027,AG08,Quarterly,1,Branch
+Charlie Walker,P2008,0,property,21/11/2026,Edinburgh,EH1 4XY,20/11/2027,AG04,Annual,5,Online
+Thomas Evans,P2009,"2,200",Property,14/03/2026,Glasgow,G1 8XY,13/03/2027,AG09,Annual,1,Branch
+Mia Wilson,P2010,"1,000",Liability,27/09/2026,Edinburgh,EH1 8XY,26/09/2027,AG08,Annual,4,Broker
+Noah Hall,P2011,"2,900",Marine,13/03/2026,Edinburgh,EH1 7XY,12/03/2027,AG09,Quarterly,4,Broker
+William Morgan,P2005,800,property,10/04/2026,Glasgow,G1 6XY,09/04/2027,AG01,Annual,5,Online
+Amelia Lewis,P2013,"1,500",Property,28/09/2026,Inverness,IV1 3XY,27/09/2027,AG02,Quarterly,1,Branch
+Mia Campbell,P2014,"4,100",Travel,13/04/2026,Edinburgh,EH1 1XY,12/04/2027,AG02,Monthly,5,Branch
+Leo Evans,P2015,"1,800",Marine,11/09/2026,Aberdeen,AB10 7XY,10/09/2027,AG03,Quarterly,3,Online
+Thomas Stewart,P2016,500,travel,25/06/2026,Edinburgh,EH1 2XY,24/06/2027,AG02,Quarterly,2,Branch
+Mia Wright,P2017,900,Marine,,Aberdeen,AB10 3XY,04/05/2027,AG08,Quarterly,3,Branch
+Emily Roberts,P2018,"4,700",Property,17/11/2026,Edinburgh,EH1 3XY,16/11/2027,AG05,Annual,1,Branch
+Sophie Davies,P2019,"2,300",Marine,05/09/2026,Aberdeen,AB10 4XY,04/09/2027,AG05,Quarterly,4,Online
+Noah Jones,P2020,"5,800",property,03/01/2026,Dundee,DD1 6XY,02/01/2027,AG03,Quarterly,3,Broker
+Lily Morgan,P2021," 2,500 ",Property,15/12/2026,Inverness,IV1 2XY,14/12/2027,AG02,Quarterly,2,Branch
+Emily Williams,P2022,"4,200",Liability,27/01/2026,Aberdeen,AB10 3XY,26/01/2027,AG01,Monthly,3,Broker
+Isla Wright,P2023,"4,700",Travel,07/06/2026,Glasgow,G1 7XY,06/06/2027,AG03,Annual,2,Broker
+Leo Green,P2024,"5,200",motor,01/07/2026,Glasgow,G1 5XY,30/06/2027,AG03,Quarterly,1,Online
+,P2025,"1,900",Marine,28/01/2026,Dundee,DD1 5XY,27/01/2027,AG04,Annual,1,Branch
+George Thomas,P2026,"2,200",Marine,13/04/2026,Aberdeen,AB10 9XY,12/04/2027,AG07,Quarterly,5,Online
+William Thomas,P2027,"1,600",Property,04/01/2026,Aberdeen,AB10 2XY,03/01/2027,AG07,Monthly,3,Online
+William Davies,P2028,"2,900",marine,17/10/2026,Edinburgh,EH1 1XY,16/10/2027,AG07,Annual,5,Branch
+Lily Taylor,P2029,"2,800",Marine,24/11/2026,Glasgow,G1 6XY,23/11/2027,AG02,Quarterly,3,Branch
+Charlie Roberts,P2030,"2,500",Travel,22/05/2026,Dundee,DD1 3XY,21/05/2027,AG04,Monthly,4,Branch
