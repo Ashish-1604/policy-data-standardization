@@ -1,0 +1,31 @@
+PolicyID,CustomerID,CustomerName,PolicyType,Premium,StartDate,EndDate,BrokerName,Currency,PolicyStatus
+P1001,C101,John Smith,Property,1500,2026-01-01,2026-12-31,Aon,GBP,Active
+P1002,C102,David Brown,Motor,2000,2026-02-01,2027-01-31,Marsh,GBP,Active
+P1003,C103,Oliver Thomas,Motor,1900,2026-11-04,2027-11-03,Marsh,GBP,Active
+P1004,C104,Emily Taylor,Travel,3200,2026-12-04,2027-12-03,Aon,GBP,Active
+P1005,C105,Jack Evans,Travel,4300,2026-01-03,2027-01-02,Aon,GBP,Active
+P1006,C106,Emily Green,Motor,3300,2026-09-07,2027-09-06,WTW,GBP,Active
+P1007,C107,Ava Green,Marine,2200,2026-01-25,2027-01-24,Marsh,GBP,Active
+P1008,C108,Leo Brown,Property,2900,2026-04-25,2027-04-24,Aon,GBP,Active
+P1009,C109,Freya Stewart,Marine,5600,2026-06-28,2027-06-27,Aon,GBP,Active
+P1010,C110,Emily Brown,Liability,,2026-12-15,2027-12-14,WTW,GBP,Active
+P1011,C111,Freya Campbell,Motor,5000,2026-11-20,2027-11-19,Aon,GBP,Active
+P1012,C112,Mia Roberts,Property,5900,2026-01-22,2027-01-21,Marsh,GBP,Active
+P1013,C113,Noah Hall,Marine,1500,2026-02-13,2027-02-12,WTW,GBP,Active
+P1014,C114,Noah Taylor,Travel,4500,2026-06-07,2027-06-06,Marsh,GBP,Active
+,C115,Mia Wilson,Liability,2900,2026-09-24,2027-09-23,WTW,GBP,Active
+P1016,C116,Emily Evans,Marine,5800,2026-11-23,2027-11-22,Aon,GBP,Active
+P1017,C117,Amelia Walker,Liability,2200,2026-04-27,2027-04-26,Aon,GBP,Active
+P1018,C118,Leo Davies,Liability,3000,2026-04-19,2027-04-18,Gallagher,GBP,Active
+P1019,C119,Harry Evans,Travel,3900,2026-03-09,2027-03-08,WTW,GBP,Active
+P1006,C106,Emily Green,Motor,3300,2026-09-07,2027-09-06,WTW,GBP,Active
+P1021,C121,Ella Taylor,Property,6000,2026-03-17,2027-03-16,Aon,GBP,Active
+P1022,C122,Ava Green,Travel,900,2026-03-21,2027-03-20,Gallagher,GBP,Active
+P1023,C123,Thomas Lewis,Pets,4000,2026-07-20,2027-07-19,Aon,GBP,Active
+P1024,C124,Isla Morgan,Marine,5400,2026-11-24,2027-11-23,WTW,GBP,Active
+P1025,C125,Lily Wilson,Liability,500,2026-02-10,2027-02-09,WTW,GBP,Active
+P1026,C126,Ava Lewis,Property,6000,2026-13-45,2027-09-24,WTW,GBP,Active
+P1027,C127,Sophie Davies,Motor,2800,2026-11-17,2027-11-16,Marsh,GBP,Active
+P1028,C128,,Travel,2500,2026-09-25,2027-09-24,Gallagher,GBP,Active
+P1029,C129,Freya Roberts,Motor,800,2026-01-04,2027-01-03,Marsh,GBP,Active
+P1030,C130,George Clarke,Property,5300,2026-10-03,2027-10-02,Marsh,GBP,Active

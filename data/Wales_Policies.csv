@@ -1,0 +1,31 @@
+PolicyNo,InsuredName,PolicyCategory,AnnualPremium,CommencementDate,County,RenewalDate,PreferredLanguage
+P3001,Robert Jones,Property,2200,01-Mar-2026,Cardiff,28-Feb-2027,English
+P3002,Emma Davies,Motor,-500,01-Apr-2026,Swansea,31-Mar-2027,Welsh
+P3003,William Roberts,Liability,"£4,400",06-Dec-2026,Powys,05-Dec-2027,English
+P3004,Lily Campbell,Travel,1800,10-May-2026,Newport,09-May-2027,Welsh
+P3005,Jack Lewis,Liability,4800,15-Aug-2026,Swansea,14-Aug-2027,English
+P3006,Sophie Walker,Property,"£4,700",17-May-2026,Swansea,16-May-2027,Welsh
+P3007,Harry Smith,Property,1700,26-Apr-2026,Swansea,25-Apr-2027,Welsh
+P3008,George Hall,Liability,5400,28-Oct-2026,Powys,27-Oct-2027,English
+P3009,Ella Hughes,Motor,twelve hundred,23-Dec-2026,Swansea,22-Dec-2027,English
+P3010,Mia Wilson,Travel,3200,25-Feb-2026,Gwynedd,24-Feb-2027,English
+P3011,Isla Hall,Motor,5900,08-Sep-2026,Gwynedd,07-Sep-2027,Welsh
+P3012,Oscar Green,Travel,"£5,700",20-Aug-2026,Gwynedd,19-Aug-2027,English
+P3013,Thomas Thomas,Motor,3500,28-Dec-2026,Newport,27-Dec-2027,Welsh
+P3014,Thomas Taylor,Marine,2200,31-Feb-2026,Swansea,07-Nov-2027,Welsh
+P3015,George Williams,Motor,"£3,900",11-Jun-2026,Swansea,10-Jun-2027,Welsh
+P3016,Jack Taylor,Liability,5000,05-Dec-2026,Gwynedd,04-Dec-2027,Welsh
+P3017,Amelia Davies,Liability,3100,15-Sep-2026,Gwynedd,14-Sep-2027,English
+P3018,Oliver Wright,Marine,"£3,500",13-Oct-2026,Gwynedd,12-Oct-2027,Welsh
+,Emily Stewart,Motor,5200,24-Sep-2026,Gwynedd,23-Sep-2027,English
+P3020,Oliver Hughes,Marine,3600,14-May-2026,Gwynedd,13-May-2027,English
+P3021,Emily Smith,Liability,"£4,400",05-Aug-2026,Powys,04-Aug-2027,English
+P3022,Harry Hall,Motor,3200,21-Feb-2026,Cardiff,20-Feb-2027,Welsh
+P3023,Thomas Walker,Marine,1800,11-Jul-2026,Gwynedd,10-Jul-2027,Welsh
+P3005,Jack Lewis,Liability,4800,15-Aug-2026,Swansea,14-Aug-2027,English
+P3025,George Jones,Property,4600,08-Jun-2026,Swansea,07-Jun-2027,English
+P3026,Mia Williams,Liability,1400,20-Jan-2026,Cardiff,19-Jan-2027,English
+P3027,Freya Wilson,Cyber,"£2,100",23-Aug-2026,Powys,22-Aug-2027,English
+P3028,William Smith,Marine,1100,10-Mar-2026,Powys,09-Mar-2027,Welsh
+P3029,George Campbell,Motor,1700,23-Jul-2026,Cardiff,22-Jul-2027,Welsh
+P3030,Isla Campbell,Property,"£5,600",20-Nov-2026,Newport,19-Nov-2027,Welsh
