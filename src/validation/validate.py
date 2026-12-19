@@ -5,6 +5,8 @@ import math
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 
+import pandas as pd
+
 
 def load_rules(path="config/rules.json"):
     """Load validation rules from a JSON configuration file."""
@@ -87,3 +89,64 @@ def check_row(row, seen_ids, rules):
                     seen_ids.add(identifier)
 
     return errors
+
+
+def validate(df, rules_path="config/rules.json"):
+    """Split standardized rows into valid and invalid DataFrames."""
+    rules = load_rules(rules_path)
+    columns = list(df.columns)
+    normalized = df.copy()
+    for column in columns:
+        normalized[column] = normalized[column].map(
+            lambda value: "" if _is_missing(value) else str(value)
+        )
+
+    seen_ids = set()
+    valid_rows = []
+    invalid_rows = []
+
+    for _, source_row in normalized.iterrows():
+        row = source_row.to_dict()
+        errors = check_row(row, seen_ids, rules)
+        if errors:
+            row["error_reason"] = "; ".join(errors)
+            invalid_rows.append(row)
+        else:
+            row["premium"] = float(_finite_decimal(row["premium"]))
+            valid_rows.append(row)
+
+    valid_df = pd.DataFrame(valid_rows, columns=columns)
+    invalid_df = pd.DataFrame(invalid_rows, columns=columns + ["error_reason"])
+    if "premium" in valid_df.columns:
+        valid_df["premium"] = pd.to_numeric(valid_df["premium"], errors="coerce").astype(float)
+
+    assert len(df) == len(valid_df) + len(invalid_df), "Validation lost one or more input rows"
+    return valid_df, invalid_df
+
+
+def _demo_dataframe():
+    """Create the agreed hand-made sample until the mapping code is ready."""
+    columns = [
+        "policy_id", "customer_id", "customer_name", "policy_type", "premium",
+        "start_date", "city", "region", "source_file", "extra_info",
+    ]
+    rows = [
+        ["P1001", "C101", "John Smith", "Property", "1500", "2026-01-01", "", "England", "england.csv", ""],
+        ["P2002", "", "Sarah Taylor", "Motor", "ABC", "2026-02-10", "Glasgow", "Scotland", "scotland.csv", ""],
+        ["P3002", "", "Emma Davies", "Motor", "-500", "2026-04-01", "", "Wales", "wales.csv", ""],
+        ["", "C1", "Some Name", "Motor", "1000", "2026-01-01", "", "England", "england.csv", ""],
+        ["P1023", "C1", "A B", "Pets", "1000", "2026-01-01", "", "England", "england.csv", ""],
+        ["P1026", "C1", "A B", "Motor", "1000", "2026-13-45", "", "Wales", "wales.csv", ""],
+        ["P1006", "C1", "A B", "Motor", "1000", "2026-01-01", "", "Scotland", "scotland.csv", ""],
+        ["P1006", "C1", "A B", "Motor", "1000", "2026-01-01", "", "Scotland", "scotland.csv", ""],
+    ]
+    return pd.DataFrame(rows, columns=columns, dtype=str)
+
+
+if __name__ == "__main__":
+    valid, invalid = validate(_demo_dataframe())
+    print("VALID RECORDS")
+    print(valid.to_string(index=False))
+    print("\nINVALID RECORDS")
+    print(invalid.to_string(index=False))
+    print(f"\nTotal: {len(valid) + len(invalid)} | Valid: {len(valid)} | Invalid: {len(invalid)}")
