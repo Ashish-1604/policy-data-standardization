@@ -9,28 +9,20 @@
     },
     {
       "id": 2,
-      "name": "customer_name_required",
-      "type": "required",
-      "field": "customer_name",
-      "error_message": "Missing customer_name"
+      "name": "other_mandatory_fields",
+      "type": "required_fields",
+      "fields": ["customer_name", "policy_type", "premium", "start_date"],
+      "error_message": "Missing required field: {field}"
     },
     {
       "id": 3,
-      "name": "policy_type_allowed",
-      "type": "allowed_values",
-      "field": "policy_type",
-      "allowed_values": ["Property", "Motor", "Marine", "Liability", "Travel"],
-      "error_message": "Unknown policy type"
-    },
-    {
-      "id": 4,
       "name": "premium_numeric",
       "type": "numeric",
       "field": "premium",
       "error_message": "Premium is not numeric"
     },
     {
-      "id": 5,
+      "id": 4,
       "name": "premium_greater_than_zero",
       "type": "greater_than",
       "field": "premium",
@@ -38,12 +30,20 @@
       "error_message": "Premium must be greater than 0"
     },
     {
-      "id": 6,
+      "id": 5,
       "name": "start_date_valid",
       "type": "date_format",
       "field": "start_date",
       "format": "%Y-%m-%d",
       "error_message": "Invalid start date"
+    },
+    {
+      "id": 6,
+      "name": "policy_type_allowed",
+      "type": "allowed_values",
+      "field": "policy_type",
+      "allowed_values": ["Property", "Motor", "Marine", "Liability", "Travel"],
+      "error_message": "Unknown policy type"
     },
     {
       "id": 7,
