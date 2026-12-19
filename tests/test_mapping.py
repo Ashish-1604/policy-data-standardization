@@ -94,7 +94,7 @@ def test_clean_premium_values():
 
 
 def test_rows_are_preserved_and_unknown_columns_go_to_extra_info(tmp_path):
-    columns = ["Policy_Number", "Town", "Customer_Name"]
+    columns = ["Policy_Number", "Branch", "Customer_Name"]
     rows = [["NI-1", "Belfast", "Alex"], ["NI-2", "Derry", "Sam"]]
 
     result = standardize_file(
@@ -105,8 +105,8 @@ def test_rows_are_preserved_and_unknown_columns_go_to_extra_info(tmp_path):
     assert len(result) == len(rows)
     assert result.loc[0, "region"] == "Northern Ireland"
     assert result.loc[1, "customer_id"] == ""
-    assert json.loads(result.loc[0, "extra_info"]) == {"Town": "Belfast"}
-    assert json.loads(result.loc[1, "extra_info"]) == {"Town": "Derry"}
+    assert json.loads(result.loc[0, "extra_info"]) == {"Branch": "Belfast"}
+    assert json.loads(result.loc[1, "extra_info"]) == {"Branch": "Derry"}
 
 
 def test_ai_suggestion_uses_difflib_without_key(monkeypatch):
