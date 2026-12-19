@@ -2,8 +2,11 @@
 
 import json
 import math
+import re
+from collections import Counter
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
+from pathlib import Path
 
 import pandas as pd
 
@@ -143,10 +146,76 @@ def _demo_dataframe():
     return pd.DataFrame(rows, columns=columns, dtype=str)
 
 
+def summary(valid_df, invalid_df):
+    """Return business-friendly total, valid, invalid, and top-error counts by region."""
+    region_counts = {}
+
+    for frame, is_invalid in ((valid_df, False), (invalid_df, True)):
+        for _, row in frame.iterrows():
+            region = row.get("region", "")
+            region = "Unknown" if _is_missing(region) else str(region).strip()
+            counts = region_counts.setdefault(
+                region, {"total": 0, "valid": 0, "invalid": 0, "errors": Counter()}
+            )
+            counts["total"] += 1
+            if is_invalid:
+                counts["invalid"] += 1
+                for reason in str(row.get("error_reason", "")).split("; "):
+                    if reason:
+                        counts["errors"][reason] += 1
+            else:
+                counts["valid"] += 1
+
+    output = []
+    for region in sorted(region_counts):
+        counts = region_counts[region]
+        top_error = counts["errors"].most_common(1)
+        output.append({
+            "region": region,
+            "total": counts["total"],
+            "valid": counts["valid"],
+            "invalid": counts["invalid"],
+            "top_error": top_error[0][0] if top_error else "",
+        })
+    return pd.DataFrame(output, columns=["region", "total", "valid", "invalid", "top_error"])
+
+
+def _safe_filename(value):
+    """Make a region value safe to use as a CSV filename."""
+    filename = re.sub(r"[^A-Za-z0-9._-]+", "_", str(value)).strip("._")
+    return filename or "unknown"
+
+
+def write_outputs(valid_df, invalid_df, out_dir="output"):
+    """Write per-region valid/invalid CSVs and a region summary CSV."""
+    output_dir = Path(out_dir)
+    valid_dir = output_dir / "valid"
+    invalid_dir = output_dir / "invalid"
+    valid_dir.mkdir(parents=True, exist_ok=True)
+    invalid_dir.mkdir(parents=True, exist_ok=True)
+
+    for frame, destination in ((valid_df, valid_dir), (invalid_df, invalid_dir)):
+        if frame.empty:
+            continue
+        if "region" not in frame.columns:
+            frame = frame.copy()
+            frame["region"] = "Unknown"
+        for region, regional_rows in frame.groupby("region", dropna=False, sort=True):
+            filename = _safe_filename("Unknown" if _is_missing(region) else region) + ".csv"
+            regional_rows.to_csv(destination / filename, index=False, encoding="utf-8")
+
+    summary(valid_df, invalid_df).to_csv(output_dir / "summary.csv", index=False, encoding="utf-8")
+
+
 if __name__ == "__main__":
     valid, invalid = validate(_demo_dataframe())
+    report = summary(valid, invalid)
+    write_outputs(valid, invalid)
     print("VALID RECORDS")
     print(valid.to_string(index=False))
     print("\nINVALID RECORDS")
     print(invalid.to_string(index=False))
+    print("\nSUMMARY BY REGION")
+    print(report.to_string(index=False))
     print(f"\nTotal: {len(valid) + len(invalid)} | Valid: {len(valid)} | Invalid: {len(invalid)}")
+    print("CSV outputs written to output/")
