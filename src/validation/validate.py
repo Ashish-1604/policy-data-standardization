@@ -77,5 +77,13 @@ def check_row(row, seen_ids, rules):
             value = row.get(rule["field"])
             if not _is_missing(value) and str(value).strip() not in rule["allowed_values"]:
                 errors.append(rule["error_message"])
+        elif rule_type == "unique":
+            value = row.get(rule["field"])
+            if not _is_missing(value):
+                identifier = str(value).strip()
+                if identifier in seen_ids:
+                    errors.append(rule["error_message"])
+                else:
+                    seen_ids.add(identifier)
 
     return errors
